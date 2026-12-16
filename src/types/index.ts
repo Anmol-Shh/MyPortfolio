@@ -4,7 +4,7 @@ export type SkillCategory = 'languages' | 'backend' | 'tools' | 'core-cs'
 
 export interface Skill {
   name: string
-  icon?: string // SVG path or Devicon class
+  icon?: string // Devicon class
   category: SkillCategory
 }
 
@@ -15,6 +15,7 @@ export interface Education {
   degree: string
   period: string
   grade: string
+  location?: string
 }
 
 // ─── Experience ──────────────────────────────────────────────────────────────
@@ -24,7 +25,7 @@ export interface ExperienceRole {
   title: string
   period: string
   location: string
-  achievements: string[] // bullet points with quantified metrics
+  achievements: string[]
 }
 
 // ─── Projects ────────────────────────────────────────────────────────────────
@@ -37,7 +38,12 @@ export interface TechTag {
 export interface Project {
   id: string
   name: string
-  description: string // 1–2 sentences
+  subtitle?: string
+  period?: string
+  focus?: string
+  description: string
+  highlights?: string[]
+  architecture?: string[]
   techStack: TechTag[]
   githubUrl: string
   liveUrl?: string
@@ -55,18 +61,32 @@ export interface ContactInfo {
 
 // ─── Portfolio Data ───────────────────────────────────────────────────────────
 
+export interface HeroHighlight {
+  metric: string
+  label: string
+}
+
+export interface EngineeringHighlight {
+  title: string
+  description: string
+}
+
 export interface PortfolioData {
   name: string
   title: string
   tagline: string
+  location: string
+  availability: string
   resumeUrl: string
+  heroHighlights: HeroHighlight[]
   about: {
-    bio: string
+    bio: string[]
     photoUrl: string
     education: Education[]
   }
   skills: Skill[]
   problemSolvingStats: string
+  engineeringHighlights: EngineeringHighlight[]
   experience: ExperienceRole[]
   projects: Project[]
   contact: ContactInfo
@@ -85,9 +105,9 @@ export interface ThemeState {
 
 export interface SectionAnimationConfig {
   sectionId: string
-  trigger: string // CSS selector
-  start: string // e.g. "top 80%"
-  staggerDelay: number // ms between child elements
+  trigger: string
+  start: string
+  staggerDelay: number
 }
 
 // ─── Contact Form ─────────────────────────────────────────────────────────────

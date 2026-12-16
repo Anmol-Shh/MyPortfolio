@@ -1,174 +1,85 @@
 import { useRef, useEffect } from 'react'
-import { motion } from 'framer-motion'
 import { useIntersectionObserver } from '../../hooks/useIntersectionObserver'
-import { useScrollReveal } from '../../hooks/useScrollReveal'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
-import { BackgroundPattern } from '../background/BackgroundPattern'
-import { SkillBadge, filterByCategory, CATEGORY_COLORS } from '../ui/SkillBadge'
+import { createSectionRevealTimeline } from '../../lib/animations'
+import { SkillBadge } from '../ui/SkillBadge'
+import { SpotlightCard } from '../ui/SpotlightCard'
+import { filterByCategory } from '../../lib/skills'
 import { SectionLabel } from '../ui/SectionLabel'
 import { WordReveal } from '../ui/WordReveal'
 import { portfolioData } from '../../data/portfolio'
-import { useTheme } from '../../hooks/useTheme'
 import type { SkillCategory } from '../../types'
-import gsap from 'gsap'
 
 const CATEGORY_LABELS: Record<SkillCategory, string> = {
   languages: 'Languages',
-  backend: 'Backend',
-  tools: 'Tools',
+  backend: 'Backend & Queues',
+  tools: 'Tools & Infrastructure',
   'core-cs': 'Core CS',
 }
 
 /**
- * Gradient backgrounds for each category section.
- * Subtle, theme-aware gradients that reinforce category identity.
- * Requirements: 4.5
- */
-const CATEGORY_SECTION_GRADIENTS: Record<
-  SkillCategory,
-  { dark: string; light: string }
-> = {
-  languages: {
-    dark: 'from-blue-500/5 via-transparent to-transparent',
-    light: 'from-blue-50/80 via-transparent to-transparent',
-  },
-  backend: {
-    dark: 'from-emerald-500/5 via-transparent to-transparent',
-    light: 'from-emerald-50/80 via-transparent to-transparent',
-  },
-  tools: {
-    dark: 'from-amber-500/5 via-transparent to-transparent',
-    light: 'from-amber-50/80 via-transparent to-transparent',
-  },
-  'core-cs': {
-    dark: 'from-violet-500/5 via-transparent to-transparent',
-    light: 'from-violet-50/80 via-transparent to-transparent',
-  },
-}
-
-/**
- * Underline accent colors for animated category headers.
- * Requirements: 4.5
- */
-const CATEGORY_UNDERLINE_COLORS: Record<SkillCategory, string> = {
-  languages: 'bg-blue-500',
-  backend: 'bg-emerald-500',
-  tools: 'bg-amber-500',
-  'core-cs': 'bg-violet-500',
-}
-
-/**
- * Skills section — grouped badges with staggered entrance animation.
- *
- * Enhancements:
- * - Gradient backgrounds per category section (Req 4.5)
- * - Animated underline on category headers (Req 4.5)
- * - Increased spacing between categories (Req 4.5)
- * - Scale (0.9→1) + rotation (5deg→0) entrance animation (Req 4.4)
- * - power2.out easing, 60ms stagger maintained (Req 4.4)
- * - Theme-aware category colors passed to SkillBadge (Req 4.6)
+ * Editorial technical matrix grouped cleanly into hairline-separated rows,
+ * followed by SpotlightCard achievements and problem-solving highlights.
  */
 export function Skills() {
   const sectionRef = useRef<HTMLElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const isVisible = useIntersectionObserver(sectionRef, { threshold: 0.1 })
-  const { ref: scrollRevealRef, isVisible: sectionRevealed } = useScrollReveal({ threshold: 0.08, once: true })
   const prefersReducedMotion = useReducedMotion()
-  const { theme } = useTheme()
-
-  // Combine refs
-  const setRefs = (node: HTMLElement | null) => {
-    (sectionRef as React.MutableRefObject<HTMLElement | null>).current = node
-    ;(scrollRevealRef as React.MutableRefObject<Element | null>).current = node
-  }
 
   useEffect(() => {
-    if (!isVisible || !containerRef.current) return
+    if (prefersReducedMotion) return
+    if (isVisible && containerRef.current) {
+      const tl = createSectionRevealTimeline(containerRef, 0.06)
+      tl.play()
+      return () => { tl.kill() }
+    }
+  }, [isVisible, prefersReducedMotion])
 
-    const badges = containerRef.current.querySelectorAll('.skill-badge')
-
-    // Enhanced entrance: scale 0.9→1, rotation 5deg→0, opacity 0→1, y 20→0
-    // Requirements: 4.4 — power2.out easing, 60ms stagger
-    gsap.set(badges, { opacity: 0, y: 20, scale: 0.9, rotation: 5 })
-    gsap.to(badges, {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      rotation: 0,
-      duration: 0.4,
-      stagger: 0.06, // 60ms between each badge
-      ease: 'power2.out',
-    })
-  }, [isVisible])
-
-  const { skills, problemSolvingStats } = portfolioData
+  const { skills, engineeringHighlights } = portfolioData
   const categories: SkillCategory[] = ['languages', 'backend', 'tools', 'core-cs']
 
   return (
-    <motion.section
+    <section
       id="skills"
-      ref={setRefs}
+      ref={sectionRef}
       aria-label="Technical skills"
-      className="relative bg-slate-50 py-24 dark:bg-slate-950"
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 40 }}
-      animate={sectionRevealed || prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
+      className="border-t border-[#E6E4DD] bg-[#FAFAF8] py-20 sm:py-28 dark:border-[#262623] dark:bg-[#0C0C0B]"
     >
-      <BackgroundPattern theme={theme} pattern="dots" opacity={0.05} />
-      <div
-        ref={containerRef}
-        className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"
-      >
-        {/* Section label */}
-        <div className="mb-2">
-          <SectionLabel number="02" title="Skills" />
+      <div ref={containerRef} className="mx-auto max-w-5xl px-6">
+        <div className="reveal-animate">
+          <SectionLabel number="02" title="Capabilities" />
         </div>
 
-        {/* Section heading */}
-        <div className="mb-16">
+        <div className="reveal-animate mb-14">
           <WordReveal
-            text="Technical Skills"
-            className="text-4xl font-black tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-6xl"
+            text="Technical Stack"
+            className="text-3xl font-semibold tracking-[-0.025em] text-[#111110] sm:text-4xl dark:text-[#F5F4F0]"
           />
         </div>
 
-        {/* Skill groups — increased spacing (space-y-14 vs space-y-10) */}
-        <div className="space-y-14">
-          {categories.map((category) => {
+        {/* Hairline specification grid */}
+        <div className="reveal-animate divide-y divide-[#E6E4DD] border-y border-[#E6E4DD] dark:divide-[#262623] dark:border-[#262623]">
+          {categories.map((category, idx) => {
             const categorySkills = filterByCategory(skills, category)
             if (categorySkills.length === 0) return null
-
-            const gradients = CATEGORY_SECTION_GRADIENTS[category]
-            const gradient = theme === 'dark' ? gradients.dark : gradients.light
-            const underlineColor = CATEGORY_UNDERLINE_COLORS[category]
-            const headerTextColor =
-              theme === 'dark'
-                ? CATEGORY_COLORS[category].dark.text
-                : CATEGORY_COLORS[category].light.text
 
             return (
               <div
                 key={category}
-                className={`rounded-2xl bg-gradient-to-r p-5 ${gradient}`}
+                className="grid gap-4 py-7 md:grid-cols-12 md:items-start md:gap-8"
               >
-                {/* Category header with animated underline */}
-                <div className="mb-5 inline-block">
-                  <h3
-                    className={`text-xs font-bold uppercase tracking-widest ${headerTextColor}`}
-                  >
+                <div className="flex items-baseline gap-3 md:col-span-4">
+                  <span className="font-mono text-xs tabular-nums text-[#87857E] dark:text-[#73716A]">
+                    0{idx + 1}
+                  </span>
+                  <h3 className="text-sm font-semibold uppercase tracking-[0.08em] text-[#111110] dark:text-[#F5F4F0]">
                     {CATEGORY_LABELS[category]}
                   </h3>
-                  {/* Animated underline — grows from left on section visibility */}
-                  <div
-                    className={`mt-1 h-0.5 w-full origin-left rounded-full ${underlineColor} transition-transform duration-500 ${
-                      isVisible ? 'scale-x-100' : 'scale-x-0'
-                    }`}
-                    aria-hidden="true"
-                  />
                 </div>
 
                 <ul
-                  className="flex flex-wrap gap-3"
+                  className="flex flex-wrap gap-2.5 md:col-span-8"
                   role="list"
                   aria-label={`${CATEGORY_LABELS[category]} skills`}
                 >
@@ -178,7 +89,6 @@ export function Skills() {
                         name={skill.name}
                         icon={skill.icon}
                         category={skill.category}
-                        theme={theme}
                       />
                     </li>
                   ))}
@@ -188,20 +98,29 @@ export function Skills() {
           })}
         </div>
 
-        {/* Problem-solving stats callout */}
-        <div className="mt-16 flex justify-center">
+        {/* Achievements & Problem Solving Spotlight grid */}
+        <div className="reveal-animate mt-12">
+          <h3 className="mb-5 font-mono text-xs font-medium uppercase tracking-[0.16em] text-[#87857E] dark:text-[#73716A]">
+            Achievements &amp; Problem Solving
+          </h3>
           <div
-            className="flex items-center gap-4 rounded-2xl border border-violet-300/50 bg-violet-50 px-8 py-5 dark:border-violet-500/20 dark:bg-violet-500/5"
+            className="grid gap-4 sm:grid-cols-2"
             role="note"
             aria-label="Problem solving statistics"
           >
-            <span aria-hidden="true" className="text-3xl">🧩</span>
-            <p className="text-base font-semibold text-slate-700 dark:text-slate-200 sm:text-lg">
-              {problemSolvingStats}
-            </p>
+            {engineeringHighlights.map((item) => (
+              <SpotlightCard key={item.title} className="p-5">
+                <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-[#1D4ED8] dark:text-[#60A5FA]">
+                  {item.title}
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-[#575651] dark:text-[#A3A19A]">
+                  {item.description}
+                </p>
+              </SpotlightCard>
+            ))}
           </div>
         </div>
       </div>
-    </motion.section>
+    </section>
   )
 }

@@ -9,7 +9,7 @@
  */
 import { describe, it } from 'vitest'
 import * as fc from 'fast-check'
-import { filterByCategory } from '../../components/ui/SkillBadge'
+import { filterByCategory } from '../../lib/skills'
 import type { SkillCategory } from '../../types'
 
 const CATEGORIES: SkillCategory[] = ['languages', 'backend', 'tools', 'core-cs']

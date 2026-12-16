@@ -98,5 +98,12 @@ describe('SkillBadge', () => {
       const badge = container.querySelector('.skill-badge')
       expect(badge).toBeInTheDocument()
     })
+
+    it('uses theme-reactive light and dark surface classes', () => {
+      const { container } = render(<SkillBadge name="Java" category="languages" />)
+      const badge = container.firstChild as HTMLElement
+      expect(badge.className).toContain('bg-white')
+      expect(badge.className).toContain('dark:bg-[#141413]')
+    })
   })
 })

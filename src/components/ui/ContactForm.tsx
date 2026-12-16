@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { motion } from 'framer-motion'
 import { contactSchema } from '../../lib/validation'
 import { sendContactEmail, EmailDeliveryError } from '../../lib/emailjs'
 import { portfolioData } from '../../data/portfolio'
@@ -9,9 +8,7 @@ import type { ContactFormState, ContactFormStatus } from '../../types'
 
 /**
  * Controlled contact form using React Hook Form + Zod.
- * Inline validation errors on blur and submit.
- * Submits via EmailJS with success/error feedback.
- * Requirements: 8.2–8.5, 8.7
+ * Displays inline validation errors and accessible EmailJS delivery feedback.
  */
 export function ContactForm() {
   const [status, setStatus] = useState<ContactFormStatus>({ type: 'idle' })
@@ -44,9 +41,9 @@ export function ContactForm() {
   }
 
   const inputBase =
-    'w-full rounded-xl border bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition-all duration-100 focus:ring-2 focus:ring-violet-500 dark:bg-slate-800/60 dark:text-white dark:placeholder-slate-500'
-  const inputNormal = 'border-slate-300 dark:border-slate-700/50'
-  const inputError = 'border-red-400 dark:border-red-500/60'
+    'w-full rounded-md border bg-[#FAFAF8] px-3.5 py-2.5 text-sm text-[#111110] placeholder-[#87857E] outline-none transition-colors duration-150 focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20 dark:bg-[#0C0C0B] dark:text-[#F5F4F0] dark:placeholder-[#73716A] dark:focus:border-[#60A5FA] dark:focus:ring-[#60A5FA]/20'
+  const inputNormal = 'border-[#E6E4DD] dark:border-[#262623]'
+  const inputError = 'border-red-500 dark:border-red-400'
 
   return (
     <form
@@ -57,27 +54,22 @@ export function ContactForm() {
     >
       {/* Name field */}
       <div>
-        <label htmlFor="contact-name" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
-          Name <span aria-hidden="true" className="text-red-400">*</span>
+        <label htmlFor="contact-name" className="mb-1.5 block text-sm font-medium text-[#111110] dark:text-[#F5F4F0]">
+          Name <span aria-hidden="true" className="text-red-600 dark:text-red-400">*</span>
         </label>
-        <motion.div
-          animate={errors.name ? { x: [0, -4, 4, -4, 0] } : {}}
-          transition={{ duration: 0.3 }}
-        >
-          <input
-            id="contact-name"
-            type="text"
-            autoComplete="name"
-            aria-required="true"
-            aria-invalid={!!errors.name}
-            aria-describedby={errors.name ? 'contact-name-error' : undefined}
-            placeholder="Your name"
-            className={`${inputBase} ${errors.name ? inputError : inputNormal}`}
-            {...register('name')}
-          />
-        </motion.div>
+        <input
+          id="contact-name"
+          type="text"
+          autoComplete="name"
+          aria-required="true"
+          aria-invalid={!!errors.name}
+          aria-describedby={errors.name ? 'contact-name-error' : undefined}
+          placeholder="Your name"
+          className={`${inputBase} ${errors.name ? inputError : inputNormal}`}
+          {...register('name')}
+        />
         {errors.name && (
-          <p id="contact-name-error" role="alert" className="mt-1.5 text-xs text-red-400">
+          <p id="contact-name-error" role="alert" className="mt-1.5 text-xs text-red-600 dark:text-red-400">
             {errors.name.message}
           </p>
         )}
@@ -85,27 +77,22 @@ export function ContactForm() {
 
       {/* Email field */}
       <div>
-        <label htmlFor="contact-email" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
-          Email <span aria-hidden="true" className="text-red-400">*</span>
+        <label htmlFor="contact-email" className="mb-1.5 block text-sm font-medium text-[#111110] dark:text-[#F5F4F0]">
+          Email <span aria-hidden="true" className="text-red-600 dark:text-red-400">*</span>
         </label>
-        <motion.div
-          animate={errors.email ? { x: [0, -4, 4, -4, 0] } : {}}
-          transition={{ duration: 0.3 }}
-        >
-          <input
-            id="contact-email"
-            type="email"
-            autoComplete="email"
-            aria-required="true"
-            aria-invalid={!!errors.email}
-            aria-describedby={errors.email ? 'contact-email-error' : undefined}
-            placeholder="your@email.com"
-            className={`${inputBase} ${errors.email ? inputError : inputNormal}`}
-            {...register('email')}
-          />
-        </motion.div>
+        <input
+          id="contact-email"
+          type="email"
+          autoComplete="email"
+          aria-required="true"
+          aria-invalid={!!errors.email}
+          aria-describedby={errors.email ? 'contact-email-error' : undefined}
+          placeholder="you@company.com"
+          className={`${inputBase} ${errors.email ? inputError : inputNormal}`}
+          {...register('email')}
+        />
         {errors.email && (
-          <p id="contact-email-error" role="alert" className="mt-1.5 text-xs text-red-400">
+          <p id="contact-email-error" role="alert" className="mt-1.5 text-xs text-red-600 dark:text-red-400">
             {errors.email.message}
           </p>
         )}
@@ -113,26 +100,21 @@ export function ContactForm() {
 
       {/* Message field */}
       <div>
-        <label htmlFor="contact-message" className="mb-1.5 block text-sm font-medium text-slate-300">
-          Message <span aria-hidden="true" className="text-red-400">*</span>
+        <label htmlFor="contact-message" className="mb-1.5 block text-sm font-medium text-[#111110] dark:text-[#F5F4F0]">
+          Message <span aria-hidden="true" className="text-red-600 dark:text-red-400">*</span>
         </label>
-        <motion.div
-          animate={errors.message ? { x: [0, -4, 4, -4, 0] } : {}}
-          transition={{ duration: 0.3 }}
-        >
-          <textarea
-            id="contact-message"
-            rows={5}
-            aria-required="true"
-            aria-invalid={!!errors.message}
-            aria-describedby={errors.message ? 'contact-message-error' : undefined}
-            placeholder="Your message..."
-            className={`${inputBase} resize-none ${errors.message ? inputError : inputNormal}`}
-            {...register('message')}
-          />
-        </motion.div>
+        <textarea
+          id="contact-message"
+          rows={5}
+          aria-required="true"
+          aria-invalid={!!errors.message}
+          aria-describedby={errors.message ? 'contact-message-error' : undefined}
+          placeholder="Tell me about the role, project, or question..."
+          className={`${inputBase} resize-none ${errors.message ? inputError : inputNormal}`}
+          {...register('message')}
+        />
         {errors.message && (
-          <p id="contact-message-error" role="alert" className="mt-1.5 text-xs text-red-400">
+          <p id="contact-message-error" role="alert" className="mt-1.5 text-xs text-red-600 dark:text-red-400">
             {errors.message.message}
           </p>
         )}
@@ -143,7 +125,7 @@ export function ContactForm() {
         type="submit"
         disabled={isSubmitting || status.type === 'submitting'}
         aria-busy={isSubmitting || status.type === 'submitting'}
-        className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-violet-600 px-6 py-3 text-sm font-semibold text-white shadow-md transition-all duration-150 hover:bg-violet-500 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+        className="inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#111110] px-6 py-2.5 text-sm font-medium text-[#FAFAF8] transition-colors duration-150 hover:bg-[#2A2A27] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:bg-[#F5F4F0] dark:text-[#0C0C0B] dark:hover:bg-[#E2E0D8] dark:focus-visible:ring-[#60A5FA] dark:focus-visible:ring-offset-[#141413]"
       >
         {isSubmitting || status.type === 'submitting' ? (
           <span className="flex items-center gap-2">
@@ -163,7 +145,7 @@ export function ContactForm() {
         <div
           role="status"
           aria-live="polite"
-          className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300"
+          className="rounded-md border border-emerald-700/25 bg-emerald-50 px-4 py-3 text-sm text-emerald-900 dark:border-emerald-400/25 dark:bg-emerald-500/10 dark:text-emerald-300"
         >
           ✓ {status.message}
         </div>
@@ -172,12 +154,12 @@ export function ContactForm() {
       {status.type === 'error' && (
         <div
           role="alert"
-          className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300"
+          className="rounded-md border border-red-500/30 bg-red-50 px-4 py-3 text-sm text-red-900 dark:border-red-400/30 dark:bg-red-500/10 dark:text-red-300"
         >
           {status.message}{' '}
           <a
             href={`mailto:${portfolioData.contact.email}`}
-            className="underline hover:text-red-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-400"
+            className="font-medium underline hover:opacity-80 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500"
           >
             {portfolioData.contact.email}
           </a>

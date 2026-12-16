@@ -15,9 +15,33 @@ export default {
       '2xl': '1440px',
     },
     extend: {
+      fontFamily: {
+        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+      },
+      colors: {
+        paper: {
+          DEFAULT: '#FAFAF8',
+          subtle: '#F3F2EE',
+        },
+        charcoal: {
+          DEFAULT: '#0C0C0B',
+          elevated: '#141413',
+          subtle: '#1B1B19',
+        },
+        ink: {
+          DEFAULT: '#111110',
+          secondary: '#575651',
+          muted: '#87857E',
+        },
+        accent: {
+          DEFAULT: '#1D4ED8',
+          dark: '#60A5FA',
+        },
+      },
       fontSize: {
-        // Fluid body text: clamp(14px, 1.5vw, 20px)
-        'fluid-base': ['clamp(0.875rem, 1.5vw, 1.25rem)', { lineHeight: '1.75' }],
+        'fluid-base': ['clamp(0.9375rem, 1.1vw, 1.0625rem)', { lineHeight: '1.7' }],
       },
       minHeight: {
         screen: '100dvh',
@@ -26,4 +50,3 @@ export default {
   },
   plugins: [],
 }
-

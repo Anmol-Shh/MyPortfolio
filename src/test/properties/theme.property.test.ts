@@ -62,7 +62,7 @@ describe('Property 1: Theme persistence round-trip', () => {
     fc.assert(
       fc.property(
         fc.constantFrom<Theme>('dark', 'light'),
-        (_t) => {
+        () => {
           // When localStorage throws, readStoredTheme returns null
           const stored = readStoredTheme()
           // initTheme with null falls back to OS preference or 'dark'

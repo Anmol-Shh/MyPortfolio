@@ -21,7 +21,7 @@ export function useIntersectionObserver(
 
   useEffect(() => {
     const element = ref.current
-    if (!element || hasAnimated.current) return
+    if (!element || hasAnimated.current || typeof IntersectionObserver === 'undefined') return
 
     const observer = new IntersectionObserver(
       (entries) => {

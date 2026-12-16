@@ -1,108 +1,82 @@
 import { useRef, useEffect } from 'react'
-import { motion } from 'framer-motion'
 import { useIntersectionObserver } from '../../hooks/useIntersectionObserver'
-import { useScrollReveal } from '../../hooks/useScrollReveal'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { createSectionRevealTimeline } from '../../lib/animations'
-import { BackgroundPattern } from '../background/BackgroundPattern'
 import { SectionLabel } from '../ui/SectionLabel'
 import { WordReveal } from '../ui/WordReveal'
 import { ProjectCard } from '../ui/ProjectCard'
 import { portfolioData } from '../../data/portfolio'
-import { useTheme } from '../../hooks/useTheme'
 
 /**
- * Projects section — asymmetric bento-style layout.
- * Featured project (Moonlit Threads) spans full width.
- * Requirements: 7.1, 7.4
+ * Selected work section featuring editorial case-study cards.
  */
 export function Projects() {
   const sectionRef = useRef<HTMLElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const isVisible = useIntersectionObserver(sectionRef, { threshold: 0.1 })
-  const { ref: scrollRevealRef, isVisible: sectionRevealed } = useScrollReveal({ threshold: 0.08, once: true })
   const prefersReducedMotion = useReducedMotion()
-  const { theme } = useTheme()
-
-  // Combine refs
-  const setRefs = (node: HTMLElement | null) => {
-    (sectionRef as React.MutableRefObject<HTMLElement | null>).current = node
-    ;(scrollRevealRef as React.MutableRefObject<Element | null>).current = node
-  }
 
   useEffect(() => {
+    if (prefersReducedMotion) return
     if (isVisible && containerRef.current) {
-      const tl = createSectionRevealTimeline(containerRef, 0.15)
+      const tl = createSectionRevealTimeline(containerRef, 0.1)
       tl.play()
       return () => { tl.kill() }
     }
-  }, [isVisible])
+  }, [isVisible, prefersReducedMotion])
 
   const { projects } = portfolioData
   const featuredProjects = projects.filter((p) => p.featured)
   const regularProjects = projects.filter((p) => !p.featured)
 
   return (
-    <motion.section
+    <section
       id="projects"
-      ref={setRefs}
+      ref={sectionRef}
       aria-label="Featured projects"
-      className="relative bg-slate-50 py-24 dark:bg-slate-950"
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 40 }}
-      animate={sectionRevealed || prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
+      className="border-t border-[#E6E4DD] bg-[#FAFAF8] py-20 sm:py-28 dark:border-[#262623] dark:bg-[#0C0C0B]"
     >
-      <BackgroundPattern theme={theme} pattern="grid" opacity={0.05} />
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Section label */}
-        <div className="reveal-animate mb-2">
-          <SectionLabel number="04" title="Projects" />
+      <div ref={containerRef} className="mx-auto max-w-5xl px-6">
+        <div className="reveal-animate">
+          <SectionLabel number="04" title="Selected Work" />
         </div>
 
-        {/* Section heading */}
-        <div className="reveal-animate mb-16">
+        <div className="reveal-animate mb-12 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <WordReveal
-            text="Featured Projects"
-            className="text-4xl font-black tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-6xl"
+            text="Projects"
+            className="text-3xl font-semibold tracking-[-0.025em] text-[#111110] sm:text-4xl dark:text-[#F5F4F0]"
           />
+          <p className="max-w-md text-sm leading-relaxed text-[#575651] dark:text-[#A3A19A]">
+            Systems focused on role-based access control, signed cloud media pipelines, and content-based retrieval.
+          </p>
         </div>
 
-        <div ref={containerRef}>
-          {/* Featured projects — full width */}
+        <div className="space-y-6">
           {featuredProjects.length > 0 && (
-            <div className="reveal-animate mb-6 space-y-6">
-              {featuredProjects.map((project) => (
-                <ProjectCard key={project.id} project={project} featured />
+            <div className="reveal-animate space-y-6">
+              {featuredProjects.map((project, idx) => (
+                <ProjectCard key={project.id} project={project} featured index={idx} />
               ))}
             </div>
           )}
 
-          {/* Regular projects — asymmetric grid */}
           {regularProjects.length > 0 && (
             <div
               className={`reveal-animate grid gap-6 ${
-                regularProjects.length === 1
-                  ? 'grid-cols-1 md:grid-cols-2'
-                  : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
+                regularProjects.length === 1 ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2'
               }`}
             >
-              {regularProjects.map((project, index) => (
-                <div
+              {regularProjects.map((project, idx) => (
+                <ProjectCard
                   key={project.id}
-                  className={
-                    // Give the first regular project a slightly larger footprint
-                    index === 0 && regularProjects.length >= 2
-                      ? 'md:col-span-2 lg:col-span-1'
-                      : ''
-                  }
-                >
-                  <ProjectCard project={project} />
-                </div>
+                  project={project}
+                  index={featuredProjects.length + idx}
+                />
               ))}
             </div>
           )}
         </div>
       </div>
-    </motion.section>
+    </section>
   )
 }

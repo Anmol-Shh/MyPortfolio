@@ -9,6 +9,8 @@ export function useActiveSection(): string {
   const [activeSection, setActiveSection] = useState('hero')
 
   useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return
+
     const sectionIds = NAV_ITEMS.map((item) => item.sectionId)
 
     const observers: IntersectionObserver[] = []

@@ -1,21 +1,24 @@
 interface SectionLabelProps {
-  number: string  // e.g. "01"
-  title: string   // e.g. "ABOUT"
+  number: string
+  title: string
 }
 
 /**
- * Decorative section number + title label shown in the top-left corner of sections.
- * Inspired by the numbered section style seen in premium portfolios.
+ * Editorial monospace index + section label with hairline separator.
  */
 export function SectionLabel({ number, title }: SectionLabelProps) {
   return (
     <div
       aria-hidden="true"
-      className="mb-4 flex items-center gap-3"
+      className="mb-3 flex items-center gap-3"
     >
-      <span className="font-mono text-xs font-bold text-violet-500">{number}</span>
-      <span className="h-px flex-1 max-w-[40px] bg-violet-500/40" />
-      <span className="text-xs font-bold uppercase tracking-[0.3em] text-slate-600">{title}</span>
+      <span className="font-mono text-xs font-medium tabular-nums text-[#1D4ED8] dark:text-[#60A5FA]">
+        {number}
+      </span>
+      <span className="h-px w-6 bg-[#D6D3CB] dark:bg-[#2C2B28]" />
+      <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#87857E] dark:text-[#73716A]">
+        {title}
+      </span>
     </div>
   )
 }

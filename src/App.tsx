@@ -1,78 +1,111 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTheme } from './hooks/useTheme'
 import { useActiveSection } from './hooks/useActiveSection'
-import { Preloader } from './components/ui/Preloader'
 import { Navbar, NAV_ITEMS } from './components/layout/Navbar'
 import { ScrollProgressIndicator } from './components/layout/ScrollProgressIndicator'
-import { CustomCursor } from './components/ui/CustomCursor'
-import { CursorGlow } from './components/ui/CursorGlow'
-import { MarqueeTicker } from './components/ui/MarqueeTicker'
+import { SectionRail } from './components/layout/SectionRail'
+import { EditorialPreloader } from './components/ui/EditorialPreloader'
 import { Hero } from './components/sections/Hero'
 import { About } from './components/sections/About'
 import { Skills } from './components/sections/Skills'
 import { Experience } from './components/sections/Experience'
 import { Projects } from './components/sections/Projects'
 import { Contact } from './components/sections/Contact'
+import { portfolioData } from './data/portfolio'
+
+function formatIndiaTime(date: Date): string {
+  return new Intl.DateTimeFormat('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).format(date)
+}
 
 /**
  * Root application component.
- * Composes all sections, layout components, and global state.
- * Requirements: 2.1, 9.1, 10.1, 10.3
+ * Minimal Editorial layout with subtle navigation rail and live local time metadata.
  */
 function App() {
-  const [preloaderDone, setPreloaderDone] = useState(false)
   const { theme, toggle } = useTheme()
   const activeSection = useActiveSection()
+  const { contact, resumeUrl } = portfolioData
+  const [istTime, setIstTime] = useState(() => formatIndiaTime(new Date()))
+  const [introDone, setIntroDone] = useState(false)
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setIstTime(formatIndiaTime(new Date()))
+    }, 30_000)
+    return () => clearInterval(id)
+  }, [])
 
   return (
-    <>
-      {/* Preloader — shown until initial load animation completes */}
-      {!preloaderDone && (
-        <Preloader onComplete={() => setPreloaderDone(true)} />
-      )}
+    <div className="min-h-screen bg-[#FAFAF8] text-[#111110] transition-colors duration-200 dark:bg-[#0C0C0B] dark:text-[#F5F4F0]">
+      {!introDone && <EditorialPreloader onComplete={() => setIntroDone(true)} />}
 
-      {/* Global effects */}
-      <CustomCursor />
-      <CursorGlow />
+      <ScrollProgressIndicator />
 
-      {/* Main app — rendered beneath preloader, visible after it exits */}
-      <div
-        className={`min-h-screen bg-white text-slate-900 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100 ${
-          preloaderDone ? 'opacity-100' : 'opacity-0'
-        }`}
-        aria-hidden={!preloaderDone}
-      >
-        {/* Scroll progress indicator */}
-        <ScrollProgressIndicator />
+      <Navbar
+        items={NAV_ITEMS}
+        activeSection={activeSection}
+        onThemeToggle={toggle}
+        theme={theme}
+      />
 
-        {/* Navigation */}
-        <Navbar
-          items={NAV_ITEMS}
-          activeSection={activeSection}
-          onThemeToggle={toggle}
-          theme={theme}
-        />
+      <SectionRail items={NAV_ITEMS} activeSection={activeSection} />
 
-        {/* Main content */}
-        <main id="main-content">
-          <Hero theme={theme} />
-          <MarqueeTicker />
-          <About />
-          <Skills />
-          <MarqueeTicker direction="right" items={['JAVA', 'PYTHON', 'LARAVEL', 'REST APIs', 'MYSQL', 'DSA', 'OOP', 'GIT', 'LINUX', 'CI/CD']} />
-          <Experience />
-          <Projects />
-          <Contact />
-        </main>
+      <main id="main-content">
+        <Hero theme={theme} />
+        <About />
+        <Skills />
+        <Experience />
+        <Projects />
+        <Contact />
+      </main>
 
-        {/* Footer */}
-        <footer className="border-t border-slate-200 bg-white py-8 text-center dark:border-slate-800 dark:bg-slate-950">
-          <p className="text-sm text-slate-500">
-            © {new Date().getFullYear()} Anmol Sharma. Built with ❤️ and React + Vite.
-          </p>
-        </footer>
-      </div>
-    </>
+      <footer className="border-t border-[#E6E4DD] bg-[#FAFAF8] py-10 dark:border-[#262623] dark:bg-[#0C0C0B]">
+        <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-4 px-6 sm:flex-row sm:items-center">
+          <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#87857E] dark:text-[#73716A]">
+            <span>© {new Date().getFullYear()} Anmol Sharma</span>
+            <span aria-hidden="true">·</span>
+            <span className="tabular-nums">Gurugram, IN · {istTime} IST</span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-6 font-mono text-xs text-[#575651] dark:text-[#A3A19A]">
+            <a
+              href={contact.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-[#111110] dark:hover:text-[#F5F4F0]"
+            >
+              GitHub ↗
+            </a>
+            <a
+              href={contact.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-[#111110] dark:hover:text-[#F5F4F0]"
+            >
+              LinkedIn ↗
+            </a>
+            <a
+              href={resumeUrl}
+              download="Anmol_Sharma_Resume.pdf"
+              className="transition-colors hover:text-[#111110] dark:hover:text-[#F5F4F0]"
+            >
+              Resume ↓
+            </a>
+            <a
+              href="#hero"
+              className="transition-colors hover:text-[#111110] dark:hover:text-[#F5F4F0]"
+            >
+              Top ↑
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
   )
 }
 

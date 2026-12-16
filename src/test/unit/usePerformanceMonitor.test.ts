@@ -6,7 +6,7 @@ import { PERFORMANCE_BUDGET } from '../../lib/animations'
 describe('usePerformanceMonitor', () => {
   beforeEach(() => {
     // Mock requestAnimationFrame
-    globalThis.requestAnimationFrame = vi.fn((_callback) => {
+    globalThis.requestAnimationFrame = vi.fn(() => {
       // Don't actually call the callback to avoid infinite loops in tests
       return 1
     })

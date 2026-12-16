@@ -25,18 +25,6 @@ vi.mock('framer-motion', () => ({
   AnimatePresence: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }))
 
-vi.mock('@tsparticles/react', () => ({
-  default: () => <div data-testid="particles" aria-hidden="true" />,
-}))
-
-vi.mock('@tsparticles/slim', () => ({
-  loadSlim: vi.fn().mockResolvedValue(undefined),
-}))
-
-vi.mock('@tsparticles/engine', () => ({
-  tsParticles: {},
-}))
-
 vi.mock('../../lib/animations', () => ({
   createPreloaderTimeline: () => ({ play: vi.fn(), kill: vi.fn(), progress: vi.fn(), eventCallback: vi.fn() }),
   createHeroEntranceTimeline: () => ({ play: vi.fn(), kill: vi.fn() }),

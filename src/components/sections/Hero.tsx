@@ -1,141 +1,145 @@
 import { useEffect, useRef } from 'react'
-import { motion } from 'framer-motion'
-import { HeroBackground } from '../background/HeroBackground'
-import { MeshGradient } from '../background/MeshGradient'
-import { BackgroundPattern } from '../background/BackgroundPattern'
-import { createHeroEntranceTimeline, microInteractions, microTransitions } from '../../lib/animations'
-import { TextScramble } from '../ui/TextScramble'
-import { MagneticButton } from '../ui/MagneticButton'
+import { createHeroEntranceTimeline } from '../../lib/animations'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { SubtleSquaresGrid } from '../ui/SubtleSquaresGrid'
 import { portfolioData } from '../../data/portfolio'
 import type { Theme } from '../../types'
 
 interface HeroProps {
-  theme: Theme
+  theme?: Theme
 }
 
-const ROLES = ['Software Engineer', 'Backend Developer', 'Problem Solver', 'DSA Enthusiast']
-
 /**
- * Full-viewport hero section with scramble text, magnetic CTAs,
- * staggered entrance animation, and interactive particle background.
- * Requirements: 1.1–1.6, 7.2, 7.3, 7.4, 7.5, 7.7
+ * Editorial hero section: clean left-aligned typography, quiet architectural grid
+ * with subtle ambient wash, crisp CTAs, and engineering proof metrics.
  */
 export function Hero({ theme }: HeroProps) {
   const containerRef = useRef<HTMLDivElement>(null)
-  const { name, resumeUrl } = portfolioData
   const prefersReducedMotion = useReducedMotion()
+  const { name, tagline, availability, location, resumeUrl, heroHighlights, contact } = portfolioData
 
   useEffect(() => {
+    if (prefersReducedMotion) return
     const tl = createHeroEntranceTimeline(containerRef)
     tl.play()
     return () => { tl.kill() }
-  }, [])
+  }, [prefersReducedMotion])
 
   const handleScrollToProjects = (e: React.MouseEvent) => {
     e.preventDefault()
     document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
-  const [firstName, lastName] = name.split(' ')
-
   return (
     <section
       id="hero"
       aria-label="Hero section"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-50 dark:bg-slate-950"
+      data-theme={theme}
+      className="relative overflow-hidden bg-[#FAFAF8] pt-32 pb-20 text-[#111110] sm:pt-40 sm:pb-28 dark:bg-[#0C0C0B] dark:text-[#F5F4F0]"
     >
-      <HeroBackground theme={theme} />
-      <MeshGradient theme={theme} />
-      <BackgroundPattern theme={theme} pattern="dots" opacity={0.05} />
+      {/* Subtle interactive architectural squares grid & ambient wash */}
+      <SubtleSquaresGrid theme={theme} />
+      <div
+        aria-hidden="true"
+        className="animate-ambient-drift pointer-events-none absolute -top-24 right-[8%] h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(29,78,216,0.06)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(96,165,250,0.07)_0%,transparent_70%)]"
+      />
 
-      {/* Bottom gradient fade */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-slate-50/90 dark:to-slate-950/80" />
-
-      {/* Content */}
       <div
         ref={containerRef}
-        className="relative z-10 mx-auto max-w-5xl px-4 py-24 text-center sm:px-6 lg:px-8"
+        className="relative z-10 mx-auto max-w-5xl px-6"
       >
-        {/* Eyebrow */}
-        <p className="hero-animate mb-6 inline-flex items-center gap-2 rounded-full border border-violet-500/30 bg-violet-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-violet-600 dark:text-violet-400">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-violet-500 dark:bg-violet-400" aria-hidden="true" />
-          Available for opportunities
-        </p>
+        {/* Editorial status bar */}
+        <div className="hero-animate mb-8 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs uppercase tracking-[0.14em] text-[#575651] dark:text-[#A3A19A]">
+          <span className="inline-flex items-center gap-2">
+            <span
+              className="animate-quiet-pulse h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400"
+              aria-hidden="true"
+            />
+            {availability}
+          </span>
+          <span aria-hidden="true" className="text-[#D6D3CB] dark:text-[#2C2B28]">/</span>
+          <span>{location}</span>
+        </div>
 
-        {/* Name — enhanced typography scale (h1) */}
-        <h1 className="hero-animate mb-4 text-6xl font-black leading-none tracking-tight drop-shadow-lg sm:text-8xl lg:text-9xl">
-          <span className="block text-slate-900 dark:text-white">{firstName}</span>
-          <span className="block bg-gradient-to-r from-pink-400 via-violet-400 to-purple-400 bg-clip-text text-transparent">
-            {lastName}
+        {/* Display headline */}
+        <h1 className="hero-animate text-5xl font-semibold tracking-[-0.035em] leading-[1.03] text-[#111110] sm:text-7xl lg:text-[5.25rem] dark:text-[#F5F4F0]">
+          {name}
+          <span className="mt-2 block font-serif text-3xl font-normal italic tracking-[-0.01em] text-[#575651] sm:text-5xl dark:text-[#A3A19A]">
+            Software Developer — Backend &amp; Scalable Systems
           </span>
         </h1>
 
-        {/* Scramble role */}
-        <div className="hero-animate mb-8 flex items-center justify-center gap-3 text-2xl font-semibold text-slate-600 dark:text-slate-300 sm:text-3xl">
-          <span className="text-slate-400 dark:text-slate-500">/</span>
-          <TextScramble
-            texts={ROLES}
-            interval={2400}
-            scrambleDuration={500}
-            className="min-w-[250px] text-center font-mono text-xl sm:text-xl lg:text-2xl"
-          />
-          <span className="text-slate-400 dark:text-slate-500">/</span>
-        </div>
-
-        {/* Tagline — body large typography */}
-        <p className="hero-animate mx-auto mb-12 max-w-xl text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-          Building scalable backend systems with clean code and sharp problem-solving.
+        {/* Concise positioning copy */}
+        <p className="hero-animate mt-8 max-w-2xl text-base leading-relaxed text-[#575651] sm:text-lg dark:text-[#A3A19A]">
+          {tagline}
         </p>
 
-        {/* CTA buttons — micro-interactions applied */}
-        <div className="hero-animate flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <motion.div
-            whileHover={prefersReducedMotion ? undefined : microInteractions.button.hover}
-            whileTap={prefersReducedMotion ? undefined : microInteractions.button.tap}
-            transition={microTransitions.fast}
+        {/* Actions & external profiles */}
+        <div className="hero-animate mt-10 flex flex-wrap items-center gap-4">
+          <a
+            href="#projects"
+            onClick={handleScrollToProjects}
+            className="group inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#111110] px-6 py-2.5 text-sm font-medium text-[#FAFAF8] transition-colors duration-150 hover:bg-[#2A2A27] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAF8] dark:bg-[#F5F4F0] dark:text-[#0C0C0B] dark:hover:bg-[#E2E0D8] dark:focus-visible:ring-[#60A5FA] dark:focus-visible:ring-offset-[#0C0C0B]"
           >
-            <MagneticButton
-              as="a"
-              href="#projects"
-              onClick={handleScrollToProjects}
-              strength={0.4}
-              className="group relative inline-flex min-h-[48px] items-center justify-center overflow-hidden rounded-full bg-violet-600 px-8 py-3 text-sm font-semibold text-white shadow-md transition-shadow duration-150 hover:shadow-lg hover:bg-violet-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-offset-slate-950"
+            View Selected Work
+            <svg
+              className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
             >
-              <span aria-hidden="true" className="absolute inset-0 -z-10 rounded-full bg-violet-400 opacity-0 blur-xl transition-opacity duration-150 group-hover:opacity-30" />
-              View My Projects
-              <svg className="ml-2 h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
-              </svg>
-            </MagneticButton>
-          </motion.div>
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
 
-          <motion.div
-            whileHover={prefersReducedMotion ? undefined : microInteractions.button.hover}
-            whileTap={prefersReducedMotion ? undefined : microInteractions.button.tap}
-            transition={microTransitions.fast}
+          <a
+            href={resumeUrl}
+            download="Anmol_Sharma_Resume.pdf"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-[#D6D3CB] bg-white px-6 py-2.5 text-sm font-medium text-[#111110] transition-colors duration-150 hover:border-[#87857E] hover:bg-[#F3F2EE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAF8] dark:border-[#2C2B28] dark:bg-[#141413] dark:text-[#F5F4F0] dark:hover:border-[#575651] dark:hover:bg-[#1B1B19] dark:focus-visible:ring-[#60A5FA] dark:focus-visible:ring-offset-[#0C0C0B]"
           >
-            <MagneticButton
-              as="a"
-              href={resumeUrl}
-              download
-              strength={0.4}
-              className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-slate-300 bg-white/50 px-8 py-3 text-sm font-semibold text-slate-700 backdrop-blur-sm transition-all duration-150 hover:border-violet-500 hover:bg-white hover:text-slate-900 dark:border-slate-600 dark:bg-transparent dark:text-slate-300 dark:hover:border-violet-500 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-offset-slate-950"
+            Download Resume
+          </a>
+
+          <div className="flex items-center gap-5 sm:ml-4">
+            <a
+              href={contact.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex min-h-[44px] items-center gap-1 text-sm font-medium text-[#575651] underline decoration-[#D6D3CB] underline-offset-4 transition-colors hover:text-[#111110] hover:decoration-[#111110] dark:text-[#A3A19A] dark:decoration-[#2C2B28] dark:hover:text-[#F5F4F0] dark:hover:decoration-[#F5F4F0]"
             >
-              Download Resume
-            </MagneticButton>
-          </motion.div>
+              GitHub
+              <span aria-hidden="true" className="inline-block transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+            </a>
+            <a
+              href={contact.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex min-h-[44px] items-center gap-1 text-sm font-medium text-[#575651] underline decoration-[#D6D3CB] underline-offset-4 transition-colors hover:text-[#111110] hover:decoration-[#111110] dark:text-[#A3A19A] dark:decoration-[#2C2B28] dark:hover:text-[#F5F4F0] dark:hover:decoration-[#F5F4F0]"
+            >
+              LinkedIn
+              <span aria-hidden="true" className="inline-block transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+            </a>
+          </div>
         </div>
 
-        {/* Scroll indicator */}
-        <div
-          aria-hidden="true"
-          className="hero-animate mt-20 flex flex-col items-center gap-2"
-          style={{ animation: 'bounce 2s ease-in-out infinite' }}
-        >
-          <span className="text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-600">Scroll</span>
-          <div className="h-10 w-px bg-gradient-to-b from-slate-400 to-transparent dark:from-slate-600" />
-        </div>
+        {/* Factual engineering proof strip */}
+        <dl className="hero-animate mt-16 grid grid-cols-1 gap-8 border-t border-[#E6E4DD] pt-8 sm:grid-cols-3 dark:border-[#262623]">
+          {heroHighlights.map((item) => (
+            <div key={item.metric}>
+              <dt className="font-mono text-2xl font-medium tracking-tight tabular-nums text-[#111110] sm:text-3xl dark:text-[#F5F4F0]">
+                {item.metric}
+              </dt>
+              <dd className="mt-1.5 text-sm leading-relaxed text-[#575651] dark:text-[#A3A19A]">
+                {item.label}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   )

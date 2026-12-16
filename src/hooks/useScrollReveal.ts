@@ -97,8 +97,8 @@ export function useScrollReveal(options: ScrollRevealOptions = {}): {
 
     // Check if IntersectionObserver is supported
     if (typeof IntersectionObserver === 'undefined') {
-      // Fallback: make element immediately visible
-      setIsVisible(true)
+      // Fallback: make element visible asynchronously to avoid cascading effect render
+      queueMicrotask(() => setIsVisible(true))
       return
     }
 
