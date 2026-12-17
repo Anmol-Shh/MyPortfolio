@@ -32,23 +32,23 @@ export function About() {
       id="about"
       ref={sectionRef}
       aria-label="About Anmol Sharma"
-      className="border-t border-[#E6E4DD] bg-[#FAFAF8] py-20 sm:py-28 dark:border-[#262623] dark:bg-[#0C0C0B]"
+      className="border-t border-[#E6E4DD] bg-[#FAFAF8] py-14 sm:py-24 lg:py-28 dark:border-[#262623] dark:bg-[#0C0C0B]"
     >
-      <div ref={containerRef} className="mx-auto max-w-5xl px-6">
+      <div ref={containerRef} className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="reveal-animate">
           <SectionLabel number="01" title="About" />
         </div>
 
-        <div className="reveal-animate mb-14">
+        <div className="reveal-animate mb-10 sm:mb-14">
           <WordReveal
             text="Background & Education"
-            className="text-3xl font-semibold tracking-[-0.025em] text-[#111110] sm:text-4xl dark:text-[#F5F4F0]"
+            className="text-2xl font-semibold tracking-[-0.025em] text-[#111110] sm:text-4xl dark:text-[#F5F4F0]"
           />
         </div>
 
-        <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
+        <div className="grid items-start gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Clean editorial portrait */}
-          <figure className="reveal-animate lg:col-span-4">
+          <figure className="reveal-animate mx-auto w-full max-w-[240px] sm:max-w-[280px] lg:col-span-4 lg:mx-0 lg:max-w-none">
             <div className="group overflow-hidden rounded-lg border border-[#E6E4DD] bg-[#F3F2EE] dark:border-[#262623] dark:bg-[#141413]">
               <img
                 src={imgSrc}

@@ -70,13 +70,13 @@ export function Navbar({ items, activeSection, onThemeToggle, theme }: NavbarPro
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-200 ${
-        isScrolled
-          ? 'border-b border-[#E6E4DD] bg-[#FAFAF8]/90 backdrop-blur-md dark:border-[#262623] dark:bg-[#0C0C0B]/90'
+        isScrolled || isMobileOpen
+          ? 'border-b border-[#E6E4DD] bg-[#FAFAF8]/95 backdrop-blur-md dark:border-[#262623] dark:bg-[#0C0C0B]/95'
           : 'border-b border-transparent bg-transparent'
       }`}
     >
       <nav
-        className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4"
+        className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6 sm:py-4"
         aria-label="Main navigation"
       >
         {/* Brand wordmark */}
@@ -169,7 +169,7 @@ export function Navbar({ items, activeSection, onThemeToggle, theme }: NavbarPro
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="fixed inset-x-0 top-[73px] bottom-0 z-30 border-t border-[#E6E4DD] bg-[#FAFAF8] px-6 py-10 dark:border-[#262623] dark:bg-[#0C0C0B] md:hidden"
+            className="absolute inset-x-0 top-full z-30 h-[calc(100dvh-100%)] overflow-y-auto border-t border-[#E6E4DD] bg-[#FAFAF8] px-4 py-6 dark:border-[#262623] dark:bg-[#0C0C0B] md:hidden"
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation menu"

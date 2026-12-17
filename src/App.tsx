@@ -5,6 +5,7 @@ import { Navbar, NAV_ITEMS } from './components/layout/Navbar'
 import { ScrollProgressIndicator } from './components/layout/ScrollProgressIndicator'
 import { SectionRail } from './components/layout/SectionRail'
 import { EditorialPreloader } from './components/ui/EditorialPreloader'
+import { ClickSpark } from './components/ui/ClickSpark'
 import { Hero } from './components/sections/Hero'
 import { About } from './components/sections/About'
 import { Skills } from './components/sections/Skills'
@@ -41,7 +42,8 @@ function App() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-[#FAFAF8] text-[#111110] transition-colors duration-200 dark:bg-[#0C0C0B] dark:text-[#F5F4F0]">
+    <ClickSpark theme={theme}>
+      <div className="min-h-screen bg-[#FAFAF8] text-[#111110] transition-colors duration-200 dark:bg-[#0C0C0B] dark:text-[#F5F4F0]">
       {!introDone && <EditorialPreloader onComplete={() => setIntroDone(true)} />}
 
       <ScrollProgressIndicator />
@@ -64,15 +66,15 @@ function App() {
         <Contact />
       </main>
 
-      <footer className="border-t border-[#E6E4DD] bg-[#FAFAF8] py-10 dark:border-[#262623] dark:bg-[#0C0C0B]">
-        <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-4 px-6 sm:flex-row sm:items-center">
-          <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#87857E] dark:text-[#73716A]">
+      <footer className="border-t border-[#E6E4DD] bg-[#FAFAF8] py-8 sm:py-10 dark:border-[#262623] dark:bg-[#0C0C0B]">
+        <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-[#87857E] dark:text-[#73716A]">
             <span>© {new Date().getFullYear()} Anmol Sharma</span>
             <span aria-hidden="true">·</span>
             <span className="tabular-nums">Gurugram, IN · {istTime} IST</span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6 font-mono text-xs text-[#575651] dark:text-[#A3A19A]">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-[#575651] sm:gap-6 dark:text-[#A3A19A]">
             <a
               href={contact.githubUrl}
               target="_blank"
@@ -105,7 +107,8 @@ function App() {
           </div>
         </div>
       </footer>
-    </div>
+      </div>
+    </ClickSpark>
   )
 }
 

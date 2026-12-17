@@ -40,9 +40,9 @@ export function Contact() {
       id="contact"
       ref={sectionRef}
       aria-label="Contact Anmol Sharma"
-      className="border-t border-[#E6E4DD] bg-[#FAFAF8] py-20 sm:py-28 dark:border-[#262623] dark:bg-[#0C0C0B]"
+      className="border-t border-[#E6E4DD] bg-[#FAFAF8] py-14 sm:py-24 lg:py-28 dark:border-[#262623] dark:bg-[#0C0C0B]"
     >
-      <div ref={containerRef} className="mx-auto max-w-5xl px-6">
+      <div ref={containerRef} className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="reveal-animate">
           <SectionLabel number="05" title="Contact" />
         </div>
@@ -50,15 +50,15 @@ export function Contact() {
         <div className="reveal-animate mb-4">
           <WordReveal
             text="Get in Touch"
-            className="text-3xl font-semibold tracking-[-0.025em] text-[#111110] sm:text-4xl dark:text-[#F5F4F0]"
+            className="text-2xl font-semibold tracking-[-0.025em] text-[#111110] sm:text-4xl dark:text-[#F5F4F0]"
           />
         </div>
 
-        <p className="reveal-animate mb-12 max-w-xl text-base leading-relaxed text-[#575651] dark:text-[#A3A19A]">
+        <p className="reveal-animate mb-8 max-w-xl text-base leading-relaxed text-[#575651] sm:mb-12 dark:text-[#A3A19A]">
           Available for backend and full-stack software engineering roles. Share a brief note below or reach out directly by email or phone.
         </p>
 
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
+        <div className="grid gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Direct contact details */}
           <div className="reveal-animate space-y-8 lg:col-span-5">
             <dl className="divide-y divide-[#E6E4DD] border-y border-[#E6E4DD] dark:divide-[#262623] dark:border-[#262623]">
@@ -129,7 +129,7 @@ export function Contact() {
           </div>
 
           {/* Contact form card */}
-          <div className="reveal-animate rounded-lg border border-[#E6E4DD] bg-white p-6 sm:p-8 lg:col-span-7 dark:border-[#262623] dark:bg-[#141413]">
+          <div className="reveal-animate rounded-lg border border-[#E6E4DD] bg-white p-4 sm:p-8 lg:col-span-7 dark:border-[#262623] dark:bg-[#141413]">
             <ContactForm />
           </div>
         </div>

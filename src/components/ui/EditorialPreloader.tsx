@@ -88,7 +88,7 @@ export function EditorialPreloader({ onComplete }: EditorialPreloaderProps) {
       aria-label="Opening portfolio"
       aria-live="polite"
       onClick={triggerExit}
-      className="fixed inset-0 z-[100] flex cursor-pointer flex-col items-center justify-between bg-[#FAFAF8] px-6 py-10 text-[#111110] transition-transform duration-[420ms] ease-[cubic-bezier(0.76,0,0.24,1)] dark:bg-[#0C0C0B] dark:text-[#F5F4F0]"
+      className="fixed inset-0 z-[100] flex min-h-[100dvh] cursor-pointer flex-col items-center justify-between bg-[#FAFAF8] px-4 py-8 text-[#111110] transition-transform duration-[420ms] ease-[cubic-bezier(0.76,0,0.24,1)] sm:px-6 sm:py-10 dark:bg-[#0C0C0B] dark:text-[#F5F4F0]"
       style={{
         transform: isExiting ? 'translateY(-100%)' : 'translateY(0)',
       }}

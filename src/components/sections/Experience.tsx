@@ -28,7 +28,7 @@ function ExperienceRow({ role }: ExperienceRowProps) {
 
   return (
     <article
-      className="timeline-card grid gap-6 py-10 md:grid-cols-12 md:gap-10"
+      className="timeline-card grid gap-5 py-7 sm:gap-6 sm:py-10 md:grid-cols-12 md:gap-10"
       aria-label={`${role.title} at ${role.company}`}
       data-company={role.company}
       data-title={role.title}
@@ -37,16 +37,19 @@ function ExperienceRow({ role }: ExperienceRowProps) {
     >
       {/* Left metadata column */}
       <div className="md:col-span-4">
-        <p className="font-mono text-xs tabular-nums text-[#87857E] dark:text-[#73716A]">
-          {role.period}
-        </p>
-        <h3 className="mt-2 text-lg font-semibold tracking-tight text-[#111110] dark:text-[#F5F4F0]">
+        <div className="flex flex-wrap items-center justify-between gap-2 md:block">
+          <p className="font-mono text-xs tabular-nums text-[#87857E] dark:text-[#73716A]">
+            {role.period}
+          </p>
+          <div className="md:hidden">{isCurrent && <CurrentBadge />}</div>
+        </div>
+        <h3 className="mt-1.5 text-lg font-semibold tracking-tight text-[#111110] sm:mt-2 dark:text-[#F5F4F0]">
           {role.company}
         </h3>
         <p className="mt-0.5 text-sm text-[#575651] dark:text-[#A3A19A]">
           {role.location}
         </p>
-        {isCurrent && <CurrentBadge />}
+        <div className="hidden md:block">{isCurrent && <CurrentBadge />}</div>
       </div>
 
       {/* Right role & achievements column */}
@@ -98,17 +101,17 @@ export function Experience() {
       id="experience"
       ref={sectionRef}
       aria-label="Work experience"
-      className="border-t border-[#E6E4DD] bg-[#FAFAF8] py-20 sm:py-28 dark:border-[#262623] dark:bg-[#0C0C0B]"
+      className="border-t border-[#E6E4DD] bg-[#FAFAF8] py-14 sm:py-24 lg:py-28 dark:border-[#262623] dark:bg-[#0C0C0B]"
     >
-      <div ref={containerRef} className="mx-auto max-w-5xl px-6">
+      <div ref={containerRef} className="mx-auto max-w-5xl px-4 sm:px-6">
         <div>
           <SectionLabel number="03" title="Experience" />
         </div>
 
-        <div className="mb-12 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mb-8 flex flex-col gap-3 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
           <WordReveal
             text="Work History"
-            className="text-3xl font-semibold tracking-[-0.025em] text-[#111110] sm:text-4xl dark:text-[#F5F4F0]"
+            className="text-2xl font-semibold tracking-[-0.025em] text-[#111110] sm:text-4xl dark:text-[#F5F4F0]"
           />
           <p className="max-w-md text-sm leading-relaxed text-[#575651] dark:text-[#A3A19A]">
             Backend architecture, distributed queue throughput, and SQL performance in production.

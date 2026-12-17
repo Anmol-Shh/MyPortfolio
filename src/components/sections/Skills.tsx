@@ -44,17 +44,17 @@ export function Skills() {
       id="skills"
       ref={sectionRef}
       aria-label="Technical skills"
-      className="border-t border-[#E6E4DD] bg-[#FAFAF8] py-20 sm:py-28 dark:border-[#262623] dark:bg-[#0C0C0B]"
+      className="border-t border-[#E6E4DD] bg-[#FAFAF8] py-14 sm:py-24 lg:py-28 dark:border-[#262623] dark:bg-[#0C0C0B]"
     >
-      <div ref={containerRef} className="mx-auto max-w-5xl px-6">
+      <div ref={containerRef} className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="reveal-animate">
           <SectionLabel number="02" title="Capabilities" />
         </div>
 
-        <div className="reveal-animate mb-14">
+        <div className="reveal-animate mb-10 sm:mb-14">
           <WordReveal
             text="Technical Stack"
-            className="text-3xl font-semibold tracking-[-0.025em] text-[#111110] sm:text-4xl dark:text-[#F5F4F0]"
+            className="text-2xl font-semibold tracking-[-0.025em] text-[#111110] sm:text-4xl dark:text-[#F5F4F0]"
           />
         </div>
 
@@ -67,7 +67,7 @@ export function Skills() {
             return (
               <div
                 key={category}
-                className="grid gap-4 py-7 md:grid-cols-12 md:items-start md:gap-8"
+                className="grid gap-3 py-5 sm:gap-4 sm:py-7 md:grid-cols-12 md:items-start md:gap-8"
               >
                 <div className="flex items-baseline gap-3 md:col-span-4">
                   <span className="font-mono text-xs tabular-nums text-[#87857E] dark:text-[#73716A]">
@@ -109,7 +109,7 @@ export function Skills() {
             aria-label="Problem solving statistics"
           >
             {engineeringHighlights.map((item) => (
-              <SpotlightCard key={item.title} className="p-5">
+              <SpotlightCard key={item.title} className="p-4 sm:p-5">
                 <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-[#1D4ED8] dark:text-[#60A5FA]">
                   {item.title}
                 </p>

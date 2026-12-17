@@ -8,6 +8,11 @@ html {
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
+/* Offset anchor scrolling for fixed navbar */
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
 /* Crisp editorial body typography */
 body {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;

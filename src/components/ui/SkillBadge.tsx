@@ -18,7 +18,7 @@ export function SkillBadge({ name, icon, category }: SkillBadgeProps) {
       className={[
         'skill-badge',
         `skill-badge--${category}`,
-        'inline-flex cursor-default items-center gap-2.5 rounded-md border px-3.5 py-2',
+        'inline-flex cursor-default items-center gap-2 rounded-md border px-3 py-1.5 sm:gap-2.5 sm:px-3.5 sm:py-2',
         'border-[#E6E4DD] bg-white text-[#111110] transition-colors duration-150',
         'hover:border-[#C5C2B8] hover:bg-[#F3F2EE]',
         'dark:border-[#262623] dark:bg-[#141413] dark:text-[#E5E3DC]',

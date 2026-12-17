@@ -34,17 +34,17 @@ export function Projects() {
       id="projects"
       ref={sectionRef}
       aria-label="Featured projects"
-      className="border-t border-[#E6E4DD] bg-[#FAFAF8] py-20 sm:py-28 dark:border-[#262623] dark:bg-[#0C0C0B]"
+      className="border-t border-[#E6E4DD] bg-[#FAFAF8] py-14 sm:py-24 lg:py-28 dark:border-[#262623] dark:bg-[#0C0C0B]"
     >
-      <div ref={containerRef} className="mx-auto max-w-5xl px-6">
+      <div ref={containerRef} className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="reveal-animate">
           <SectionLabel number="04" title="Selected Work" />
         </div>
 
-        <div className="reveal-animate mb-12 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="reveal-animate mb-8 flex flex-col gap-3 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
           <WordReveal
             text="Projects"
-            className="text-3xl font-semibold tracking-[-0.025em] text-[#111110] sm:text-4xl dark:text-[#F5F4F0]"
+            className="text-2xl font-semibold tracking-[-0.025em] text-[#111110] sm:text-4xl dark:text-[#F5F4F0]"
           />
           <p className="max-w-md text-sm leading-relaxed text-[#575651] dark:text-[#A3A19A]">
             Systems focused on role-based access control, signed cloud media pipelines, and content-based retrieval.

@@ -1,10 +1,13 @@
+import { DecryptedText } from './DecryptedText'
+
 interface SectionLabelProps {
   number: string
   title: string
 }
 
 /**
- * Editorial monospace index + section label with hairline separator.
+ * Editorial monospace index + section label with hairline separator
+ * and subtle hover-only DecryptedText micro-interaction.
  */
 export function SectionLabel({ number, title }: SectionLabelProps) {
   return (
@@ -16,9 +19,10 @@ export function SectionLabel({ number, title }: SectionLabelProps) {
         {number}
       </span>
       <span className="h-px w-6 bg-[#D6D3CB] dark:bg-[#2C2B28]" />
-      <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#87857E] dark:text-[#73716A]">
-        {title}
-      </span>
+      <DecryptedText
+        text={title}
+        className="font-mono text-xs uppercase tracking-[0.18em] text-[#87857E] dark:text-[#73716A]"
+      />
     </div>
   )
 }
